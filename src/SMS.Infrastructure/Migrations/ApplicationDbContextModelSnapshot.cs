@@ -17,7 +17,7 @@ namespace SMS.Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.11")
+                .HasAnnotation("ProductVersion", "10.0.1")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -204,6 +204,82 @@ namespace SMS.Infrastructure.Migrations
                     b.ToTable("Assessments");
                 });
 
+            modelBuilder.Entity("SMS.Domain.Entities.Asset", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("AssetNumber")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("AssignedDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("AssignedToId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Condition")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Location")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("ModifiedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("ModifiedBy")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("PurchaseDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal?>("PurchasePrice")
+                        .HasColumnType("numeric");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AssignedToId");
+
+                    b.HasIndex("TenantId");
+
+                    b.ToTable("Assets");
+                });
+
             modelBuilder.Entity("SMS.Domain.Entities.Assignment", b =>
                 {
                     b.Property<Guid>("Id")
@@ -276,7 +352,7 @@ namespace SMS.Infrastructure.Migrations
 
                     b.HasIndex("TenantId");
 
-                    b.ToTable("Assignments");
+                    b.ToTable("Assignments", (string)null);
                 });
 
             modelBuilder.Entity("SMS.Domain.Entities.AssignmentSubmission", b =>
@@ -352,83 +428,7 @@ namespace SMS.Infrastructure.Migrations
                     b.HasIndex("AssignmentId", "StudentId")
                         .IsUnique();
 
-                    b.ToTable("AssignmentSubmissions");
-                });
-
-            modelBuilder.Entity("SMS.Domain.Entities.Asset", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("AssetNumber")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<DateTime?>("AssignedDate")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("AssignedToId")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("Category")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Condition")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("CreatedBy")
-                        .HasColumnType("text");
-
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("DeletedBy")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Description")
-                        .HasColumnType("text");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("boolean");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("Location")
-                        .HasColumnType("text");
-
-                    b.Property<DateTime?>("ModifiedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("ModifiedBy")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<DateTime?>("PurchaseDate")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<decimal?>("PurchasePrice")
-                        .HasColumnType("numeric");
-
-                    b.Property<Guid>("TenantId")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("AssignedToId");
-
-                    b.HasIndex("TenantId");
-
-                    b.ToTable("Assets");
+                    b.ToTable("AssignmentSubmissions", (string)null);
                 });
 
             modelBuilder.Entity("SMS.Domain.Entities.Attendance", b =>
@@ -602,15 +602,15 @@ namespace SMS.Infrastructure.Migrations
                     b.Property<string>("DeletedBy")
                         .HasColumnType("text");
 
-                    b.Property<string>("Isbn")
-                        .HasMaxLength(20)
-                        .HasColumnType("character varying(20)");
-
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
+
+                    b.Property<string>("Isbn")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
 
                     b.Property<DateTime?>("ModifiedAt")
                         .HasColumnType("timestamp with time zone");
@@ -633,7 +633,7 @@ namespace SMS.Infrastructure.Migrations
 
                     b.HasIndex("TenantId");
 
-                    b.ToTable("Books");
+                    b.ToTable("Books", (string)null);
                 });
 
             modelBuilder.Entity("SMS.Domain.Entities.BookLoan", b =>
@@ -694,7 +694,7 @@ namespace SMS.Infrastructure.Migrations
 
                     b.HasIndex("TenantId");
 
-                    b.ToTable("BookLoans");
+                    b.ToTable("BookLoans", (string)null);
                 });
 
             modelBuilder.Entity("SMS.Domain.Entities.Class", b =>
@@ -1301,7 +1301,7 @@ namespace SMS.Infrastructure.Migrations
                     b.HasIndex("PaymentPlanId", "SequenceNumber")
                         .IsUnique();
 
-                    b.ToTable("Installments");
+                    b.ToTable("Installments", (string)null);
                 });
 
             modelBuilder.Entity("SMS.Domain.Entities.Invoice", b =>
@@ -1319,16 +1319,16 @@ namespace SMS.Infrastructure.Migrations
                     b.Property<string>("CreatedBy")
                         .HasColumnType("text");
 
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("DeletedBy")
                         .HasColumnType("text");
-
-                    b.Property<string>("Currency")
-                        .IsRequired()
-                        .HasMaxLength(10)
-                        .HasColumnType("character varying(10)");
 
                     b.Property<decimal>("DiscountAmount")
                         .HasPrecision(18, 2)
@@ -1684,16 +1684,16 @@ namespace SMS.Infrastructure.Migrations
                     b.Property<string>("CreatedBy")
                         .HasColumnType("text");
 
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("DeletedBy")
                         .HasColumnType("text");
-
-                    b.Property<string>("Currency")
-                        .IsRequired()
-                        .HasMaxLength(10)
-                        .HasColumnType("character varying(10)");
 
                     b.Property<decimal>("ExchangeRate")
                         .HasPrecision(18, 6)
@@ -1809,7 +1809,7 @@ namespace SMS.Infrastructure.Migrations
 
                     b.HasIndex("TenantId");
 
-                    b.ToTable("PaymentPlans");
+                    b.ToTable("PaymentPlans", (string)null);
                 });
 
             modelBuilder.Entity("SMS.Domain.Entities.Permission", b =>
@@ -1912,7 +1912,7 @@ namespace SMS.Infrastructure.Migrations
                     b.HasIndex("StudentId", "AcademicTermId")
                         .IsUnique();
 
-                    b.ToTable("ReportCardComments");
+                    b.ToTable("ReportCardComments", (string)null);
                 });
 
             modelBuilder.Entity("SMS.Domain.Entities.Result", b =>
@@ -2062,6 +2062,63 @@ namespace SMS.Infrastructure.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("RolePermissions");
+                });
+
+            modelBuilder.Entity("SMS.Domain.Entities.RouteStop", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text");
+
+                    b.Property<TimeSpan?>("DropoffTime")
+                        .HasColumnType("interval");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("ModifiedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("ModifiedBy")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<TimeSpan?>("PickupTime")
+                        .HasColumnType("interval");
+
+                    b.Property<int>("SequenceNumber")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("TransportRouteId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TransportRouteId", "SequenceNumber")
+                        .IsUnique();
+
+                    b.ToTable("RouteStops", (string)null);
                 });
 
             modelBuilder.Entity("SMS.Domain.Entities.Staff", b =>
@@ -2703,64 +2760,7 @@ namespace SMS.Infrastructure.Migrations
 
                     b.HasIndex("TenantId");
 
-                    b.ToTable("TransportRoutes");
-                });
-
-            modelBuilder.Entity("SMS.Domain.Entities.RouteStop", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("CreatedBy")
-                        .HasColumnType("text");
-
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("DeletedBy")
-                        .HasColumnType("text");
-
-                    b.Property<TimeSpan?>("DropoffTime")
-                        .HasColumnType("interval");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<DateTime?>("ModifiedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("ModifiedBy")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)");
-
-                    b.Property<TimeSpan?>("PickupTime")
-                        .HasColumnType("interval");
-
-                    b.Property<int>("SequenceNumber")
-                        .HasColumnType("integer");
-
-                    b.Property<Guid>("TenantId")
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("TransportRouteId")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("TenantId");
-
-                    b.HasIndex("TransportRouteId", "SequenceNumber")
-                        .IsUnique();
-
-                    b.ToTable("RouteStops");
+                    b.ToTable("TransportRoutes", (string)null);
                 });
 
             modelBuilder.Entity("SMS.Domain.Entities.User", b =>
@@ -2970,7 +2970,7 @@ namespace SMS.Infrastructure.Migrations
 
                     b.HasIndex("StudentId", "DepartureDate");
 
-                    b.ToTable("WeekendLeaves");
+                    b.ToTable("WeekendLeaves", (string)null);
                 });
 
             modelBuilder.Entity("SMS.Domain.Entities.AcademicTerm", b =>
@@ -3020,6 +3020,23 @@ namespace SMS.Infrastructure.Migrations
                     b.Navigation("Class");
 
                     b.Navigation("Subject");
+                });
+
+            modelBuilder.Entity("SMS.Domain.Entities.Asset", b =>
+                {
+                    b.HasOne("SMS.Domain.Entities.Staff", "AssignedTo")
+                        .WithMany()
+                        .HasForeignKey("AssignedToId");
+
+                    b.HasOne("SMS.Domain.Entities.Tenant", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("AssignedTo");
+
+                    b.Navigation("Tenant");
                 });
 
             modelBuilder.Entity("SMS.Domain.Entities.Assignment", b =>
@@ -3080,23 +3097,6 @@ namespace SMS.Infrastructure.Migrations
                     b.Navigation("Assignment");
 
                     b.Navigation("Student");
-
-                    b.Navigation("Tenant");
-                });
-
-            modelBuilder.Entity("SMS.Domain.Entities.Asset", b =>
-                {
-                    b.HasOne("SMS.Domain.Entities.Staff", "AssignedTo")
-                        .WithMany()
-                        .HasForeignKey("AssignedToId");
-
-                    b.HasOne("SMS.Domain.Entities.Tenant", "Tenant")
-                        .WithMany()
-                        .HasForeignKey("TenantId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("AssignedTo");
 
                     b.Navigation("Tenant");
                 });
@@ -3585,6 +3585,25 @@ namespace SMS.Infrastructure.Migrations
                     b.Navigation("Role");
                 });
 
+            modelBuilder.Entity("SMS.Domain.Entities.RouteStop", b =>
+                {
+                    b.HasOne("SMS.Domain.Entities.Tenant", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SMS.Domain.Entities.TransportRoute", "TransportRoute")
+                        .WithMany("Stops")
+                        .HasForeignKey("TransportRouteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Tenant");
+
+                    b.Navigation("TransportRoute");
+                });
+
             modelBuilder.Entity("SMS.Domain.Entities.Staff", b =>
                 {
                     b.HasOne("SMS.Domain.Entities.Tenant", "Tenant")
@@ -3762,25 +3781,6 @@ namespace SMS.Infrastructure.Migrations
                     b.Navigation("Tenant");
                 });
 
-            modelBuilder.Entity("SMS.Domain.Entities.RouteStop", b =>
-                {
-                    b.HasOne("SMS.Domain.Entities.Tenant", "Tenant")
-                        .WithMany()
-                        .HasForeignKey("TenantId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("SMS.Domain.Entities.TransportRoute", "TransportRoute")
-                        .WithMany("Stops")
-                        .HasForeignKey("TransportRouteId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Tenant");
-
-                    b.Navigation("TransportRoute");
-                });
-
             modelBuilder.Entity("SMS.Domain.Entities.User", b =>
                 {
                     b.HasOne("SMS.Domain.Entities.Tenant", "Tenant")
@@ -3926,6 +3926,11 @@ namespace SMS.Infrastructure.Migrations
                     b.Navigation("UserRoles");
                 });
 
+            modelBuilder.Entity("SMS.Domain.Entities.RouteStop", b =>
+                {
+                    b.Navigation("Students");
+                });
+
             modelBuilder.Entity("SMS.Domain.Entities.Staff", b =>
                 {
                     b.Navigation("ClassesAsTeacher");
@@ -3982,11 +3987,6 @@ namespace SMS.Infrastructure.Migrations
             modelBuilder.Entity("SMS.Domain.Entities.TransportRoute", b =>
                 {
                     b.Navigation("Stops");
-                });
-
-            modelBuilder.Entity("SMS.Domain.Entities.RouteStop", b =>
-                {
-                    b.Navigation("Students");
                 });
 
             modelBuilder.Entity("SMS.Domain.Entities.User", b =>
