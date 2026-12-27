@@ -98,17 +98,22 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
             if (typeof(ITenantEntity).IsAssignableFrom(entityType.ClrType))
             {
                 var method = typeof(ApplicationDbContext)
-                    .GetMethod(nameof(ApplyTenantFilter), System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!
+                    .GetMethod(nameof(ApplyTenantFilter), System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!
                     .MakeGenericMethod(entityType.ClrType);
 
-                method.Invoke(null, [modelBuilder, _tenantService]);
+                method.Invoke(this, [modelBuilder]);
             }
         }
     }
 
-    private static void ApplyTenantFilter<T>(ModelBuilder modelBuilder, ITenantService tenantService) where T : class, ITenantEntity
+    // EF Core builds the model once and reuses it for every request. The filter must read
+    // the tenant from the context itself: a captured service would stay fixed to the first
+    // request, hiding data from other tenants or showing them the wrong school's.
+    private Guid? CurrentTenantId => _tenantService.GetCurrentTenantId();
+
+    private void ApplyTenantFilter<T>(ModelBuilder modelBuilder) where T : class, ITenantEntity
     {
-        modelBuilder.Entity<T>().HasQueryFilter(e => e.TenantId == tenantService.GetCurrentTenantId());
+        modelBuilder.Entity<T>().HasQueryFilter(e => e.TenantId == CurrentTenantId);
     }
 
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
