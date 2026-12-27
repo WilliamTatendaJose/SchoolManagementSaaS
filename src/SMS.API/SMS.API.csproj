@@ -5,6 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RootNamespace>SMS.API</RootNamespace>
+    <UserSecretsId>sms-api-local</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

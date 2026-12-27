@@ -54,25 +54,20 @@ tests/
 
 ## ?? Configuration
 
-Update `appsettings.json` with your settings:
+Passwords and keys stay out of the repository. On your own computer, store them with .NET user secrets:
 
-```json
-{
-  "ConnectionStrings": {
-    "DefaultConnection": "Host=localhost;Database=sms_db;Username=postgres;Password=your_password"
-  },
-  "Jwt": {
-    "SecretKey": "REMOVED",
-    "Issuer": "SMS.API",
-    "Audience": "SMS.Client"
-  },
-  "AWS": {
-    "S3": {
-      "BucketName": "your-bucket-name"
-    }
-  }
-}
+```bash
+cd src/SMS.API
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=sms_db_dev;Username=postgres;Password=<your password>;SslMode=Disable"
+dotnet user-secrets set "Jwt:SecretKey" "<at least 32 random characters>"
 ```
+
+User secrets load only when `ASPNETCORE_ENVIRONMENT` is `Development`. On a server, set these environment variables instead:
+
+- `ConnectionStrings__DefaultConnection`
+- `Jwt__SecretKey`
+
+Other settings, such as the S3 bucket name, are in `src/SMS.API/appsettings.json`.
 
 ## ?? Running the Application
 
